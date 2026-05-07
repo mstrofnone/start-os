@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.5.0 — StartOS 0.4.0-beta.8 (2026-05-07)
+
+### Added
+
+- `sdk.notification.create(effects, options)` lets a package post a notification into the StartOS notifications panel, alongside the ones StartOS itself generates (e.g. on backup completion). The shape of `options` is discriminated by `code`: `code: 0` is a generic notification with no payload, `code: 2` carries a free-form `data: string`. `code: 1` (backup reports) is reserved for the OS and rejected by the host. The host forces `packageId` to the calling service's id, so a package can't spoof another package
+- Backed by a new effect `effects.notification.create(...)` (requires StartOS 0.4.0-beta.8 with the matching backend handler)
+
 ## 1.4.2 — StartOS 0.4.0-beta.8 (2026-05-06)
 
 ### Changed
